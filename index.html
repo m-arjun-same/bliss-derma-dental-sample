@@ -138,7 +138,7 @@ h1,h2,h3{font-family:"Clash Grotesk",sans-serif;font-weight:500;letter-spacing:-
 .q span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-family:"General Sans";font-weight:700}
 .a{max-height:0;overflow:hidden;transition:max-height .45s ease}.a p{padding:0 4px 28px;color:var(--mut);line-height:1.7;max-width:700px}
 /* footer */
-footer{background:linear-gradient(180deg,#5E97BE,#2E6FA7 60%,#1D5A8C);color:#fff;margin-top:110px;overflow:hidden}
+footer{margin-top:0}
 .foot-top{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;padding:64px clamp(20px,4vw,56px) 10px;max-width:1400px;margin:auto}
 .foot-top p,.foot-top a{color:rgba(255,255,255,.82);line-height:1.75;display:block}
 .giant{font-family:"Clash Grotesk";font-weight:600;font-size:clamp(90px,17.5vw,270px);line-height:.92;text-align:center;letter-spacing:-.02em;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(12%)}
@@ -146,7 +146,7 @@ footer{background:linear-gradient(180deg,#5E97BE,#2E6FA7 60%,#1D5A8C);color:#fff
 @media(max-width:900px){
  .links{display:none}.nav .btn{display:none}.burger{display:block}
  .nav{background:#111;padding:16px 20px}
- .hero-in{padding:96px 20px 36px}.hero-side{margin-right:0}
+ .hero-in{padding:96px 20px 36px}.hero-side{margin-right:0}.hero-in{text-shadow:0 2px 18px rgba(10,35,55,.55)}.hero h1{font-size:40px}.proof b{font-size:20px}.avas img{width:42px;height:42px}
  .hero-img{width:105vw;right:-52vw;height:56%;opacity:.85}
  .hero h1{font-size:42px}.hero h1 .leaf{margin-left:18px}
  .hero-row{flex-direction:column;align-items:flex-start}
@@ -298,9 +298,9 @@ footer{background:linear-gradient(180deg,#5E97BE,#2E6FA7 60%,#1D5A8C);color:#fff
 <p>Real experiences from people who trust Bliss with their smile and skin.</p></div>
 <div style="height:48px"></div>
 <div class="rev-wrap"><div class="tests" id="revTrack">
-<div class="test reveal"><div class="stars">★★★★★</div><p>“I had a wonderful experience. The staff provided gentle care, making me feel comfortable throughout.”</p><b>Sneha Manche</b><span>Patient review</span></div>
-<div class="test reveal"><div class="stars">★★★★★</div><p>“From the very first consultation, she took the time to understand my concerns and tailored a plan that delivered visible results.”</p><b>Sana Shaikh</b><span>Patient review</span></div>
-<div class="test reveal"><div class="stars">★★★★★</div><p>“Brilliant service. My wife felt very special and was treated with the best care you will receive anywhere.”</p><b>Jason Lewis</b><span>Patient review</span></div>
+<div class="test"><div class="stars">★★★★★</div><p>“I had a wonderful experience. The staff provided gentle care, making me feel comfortable throughout.”</p><b>Sneha Manche</b><span>Patient review</span></div>
+<div class="test"><div class="stars">★★★★★</div><p>“From the very first consultation, she took the time to understand my concerns and tailored a plan that delivered visible results.”</p><b>Sana Shaikh</b><span>Patient review</span></div>
+<div class="test"><div class="stars">★★★★★</div><p>“Brilliant service. My wife felt very special and was treated with the best care you will receive anywhere.”</p><b>Jason Lewis</b><span>Patient review</span></div>
 </div><div class="rev-btns"><button class="rev-btn" id="revPrev" aria-label="Previous reviews">←</button><div class="rev-dots" id="revDots"></div><button class="rev-btn" id="revNext" aria-label="Next reviews">→</button></div></div></div></section>
 
 <section style="padding:0 clamp(16px,3vw,40px)"><div class="cta reveal">
