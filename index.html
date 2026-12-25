@@ -260,6 +260,13 @@ footer{margin-top:0}
 <img loading="lazy" decoding="async" class="reveal" src="assets/t-laser.jpg" alt="Laser treatment at Bliss">
 </div></div></section>
 
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div><span class="kicker">✦ Drag it</span><h2>Smile on one side.<br>Skin on the other.</h2></div><p>Drag the handle — dental and aesthetics, one clinic, one visit. This is the Bliss difference.</p></div>
+<div class="cmp" id="cmp"><img src="assets/t-smile.jpg" alt="Smile care" loading="lazy"><img class="after" src="assets/t-facial.jpg" alt="Skin care" loading="lazy">
+<span class="tag" style="left:18px">Dental</span><span class="tag" style="right:18px">Skin</span><div class="bar"></div><div class="knob">⇔</div></div>
+</div></section>
+<script>const cmp=document.getElementById('cmp');function cmpMove(x){const r=cmp.getBoundingClientRect(),p=Math.max(4,Math.min(96,(x-r.left)/r.width*100));cmp.querySelector('.after').style.clipPath='inset(0 0 0 '+p+'%)';cmp.querySelector('.bar').style.left=p+'%';cmp.querySelector('.knob').style.left=p+'%'}
+let cmpDown=false;cmp.addEventListener('pointerdown',e=>{cmpDown=true;cmp.setPointerCapture(e.pointerId);cmpMove(e.clientX)});cmp.addEventListener('pointermove',e=>{if(cmpDown)cmpMove(e.clientX)});cmp.addEventListener('pointerup',()=>cmpDown=false);</script>
 <section class="sec steps-wrap" style="padding-top:0"><div class="wrap">
 <div class="center reveal"><span class="eyebrow">How It Works</span><h2 style="font-size:clamp(36px,4.6vw,56px);line-height:1.12">Simple steps to start<br>your Bliss journey</h2>
 <p>Our process guides you step by step — understand, plan, treat, and maintain your result.</p></div>
