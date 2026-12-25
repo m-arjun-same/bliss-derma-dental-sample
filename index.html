@@ -193,6 +193,14 @@ footer{margin-top:0}
 .mmenu a{font-family:"Clash Grotesk";font-size:40px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}
 .mmenu .close{position:absolute;top:18px;right:22px;font-size:34px;background:none;border:0;color:#fff;cursor:pointer}
 .mmenu .book{margin-top:26px;background:#fff;color:var(--deep);text-align:center;border-radius:999px;font-size:20px;font-family:"General Sans";font-weight:700;padding:16px}
+
+.cmp{position:relative;border-radius:28px;overflow:hidden;height:520px;touch-action:none;cursor:ew-resize;box-shadow:0 30px 70px rgba(23,74,115,.25)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .after{clip-path:inset(0 0 0 50%)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 20px rgba(0,0,0,.4)}
+.cmp .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cmp .tag{position:absolute;top:18px;background:rgba(10,35,55,.55);color:#fff;padding:7px 16px;border-radius:999px;font-size:14px;backdrop-filter:blur(6px)}
+@media(max-width:640px){.cmp{height:380px}}
 </style></head><body><div id="progress"></div><div id="glow"></div>
 <header class="nav">
 <a class="logo" href="#"><svg viewBox="0 0 64 64" fill="white"><path d="M32 8c4 8 4 16 0 24-4-8-4-16 0-24zM10 20c9 1 16 6 20 14-9-1-16-6-20-14zM54 20c-9 1-16 6-20 14 9-1 16-6 20-14zM14 44c7-3 13-2 18 2-6 4-13 3-18-2zM50 44c-7-3-13-2-18 2 6 4 13 3 18-2z"/></svg>Bliss</a>
@@ -349,7 +357,7 @@ document.querySelectorAll('.item').forEach(it=>{const a=it.querySelector('.a'),s
  it.querySelector('.q').onclick=()=>{const open=a.style.maxHeight&&a.style.maxHeight!=='0px';
  document.querySelectorAll('.a').forEach(x=>x.style.maxHeight='0px');document.querySelectorAll('.q span').forEach(x=>x.textContent='+');
  if(!open){a.style.maxHeight=a.scrollHeight+'px';s.textContent='−'}}});
-const mm=document.getElementById('mmenu');document.getElementById('burger').onclick=()=>mm.classList.add('open');document.getElementById('mclose').onclick=()=>mm.classList.remove('open');mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
+
 addEventListener('scroll',()=>{const img=document.querySelector('.hero-img');if(scrollY<innerHeight)img.style.transform=`translateY(${scrollY*.12}px)`},{passive:true});
 </script>
 <script>
@@ -394,4 +402,5 @@ if(matchMedia('(pointer:fine)').matches){
 <div class="mmenu" id="mmenu"><button class="close" id="mclose" aria-label="Close menu">×</button>
 <a href="#">Home</a><a href="#about">About</a><a href="treatments.html">Treatments</a><a href="#doctors">Doctors</a><a href="#contact">Contact</a>
 <a class="book" href="https://wa.me/917045218504?text=Hi%20Bliss%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a></div>
+<script>const mm=document.getElementById('mmenu');document.getElementById('burger').onclick=()=>mm.classList.add('open');document.getElementById('mclose').onclick=()=>mm.classList.remove('open');mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));</script>
 </body></html>
