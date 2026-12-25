@@ -201,6 +201,18 @@ footer{margin-top:0}
 .cmp .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .cmp .tag{position:absolute;top:18px;background:rgba(10,35,55,.55);color:#fff;padding:7px 16px;border-radius:999px;font-size:14px;backdrop-filter:blur(6px)}
 @media(max-width:640px){.cmp{height:380px}}
+
+/* OUR TOUCH motion layer */
+.sec p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+h2 .w{display:inline-block;overflow:hidden;vertical-align:top}h2 .w i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+h2.in .w i{transform:none}
+.scard,.wcard,.step,.plan,.doc{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.scard img,.step img,.row img,.doc img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.scard:hover img,.step:hover img,.row:hover img{transform:scale(1.07)}
+.wcard:active{transform:scale(.97) rotate(-1deg)}
+.row{position:sticky;top:96px}
+.steps{position:relative}.steps:before{content:"";position:absolute;top:-14px;left:0;height:4px;border-radius:4px;background:linear-gradient(90deg,#2E6FA7,#7FC8BC);width:var(--stepfill,0%)}
+@media(max-width:640px){.row{top:76px}.scards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.scard{min-width:82%;scroll-snap-align:center}}
 </style></head><body><div id="progress"></div><div id="glow"></div>
 <header class="nav">
 <a class="logo" href="#"><svg viewBox="0 0 64 64" fill="white"><path d="M32 8c4 8 4 16 0 24-4-8-4-16 0-24zM10 20c9 1 16 6 20 14-9-1-16-6-20-14zM54 20c-9 1-16 6-20 14 9-1 16-6 20-14zM14 44c7-3 13-2 18 2-6 4-13 3-18-2zM50 44c-7-3-13-2-18 2 6 4 13 3 18-2z"/></svg>Bliss</a>
@@ -410,4 +422,18 @@ if(matchMedia('(pointer:fine)').matches){
 <a href="#">Home</a><a href="#about">About</a><a href="treatments.html">Treatments</a><a href="#doctors">Doctors</a><a href="#contact">Contact</a>
 <a class="book" href="https://wa.me/917045218504?text=Hi%20Bliss%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a></div>
 <script>const mm=document.getElementById('mmenu');document.getElementById('burger').onclick=()=>mm.classList.add('open');document.getElementById('mclose').onclick=()=>mm.classList.remove('open');mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));</script>
+<script>
+/* word reveal */
+document.querySelectorAll('h2').forEach(h=>{h.innerHTML=h.innerHTML.split(/(<br>)/).map(part=>part==='<br>'?part:part.split(' ').map(w=>w?`<span class="w"><i>${w}</i></span>`:'').join(' ')).join('')});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.35});
+document.querySelectorAll('h2').forEach((h,i)=>{h.querySelectorAll('.w i').forEach((w,j)=>w.style.transitionDelay=(j*55)+'ms');io2.observe(h)});
+/* parallax + steps fill + sticky scale, one rAF */
+const px=[...document.querySelectorAll('.split img,.cta img')];const steps=document.querySelector('.steps');const rows=[...document.querySelectorAll('.row')];
+let tick=false;function frame(){tick=false;const vh=innerHeight;
+px.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<vh){im.style.transform=`translateY(${(r.top+r.height/2-vh/2)*-.06}px) scale(1.12)`}});
+if(steps){const r=steps.getBoundingClientRect();steps.style.setProperty('--stepfill',Math.max(0,Math.min(100,(vh-r.top)/(vh*.7)*100))+'%')}
+rows.forEach((row,i)=>{const n=rows[i+1];if(!n)return;const r=n.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh-r.top)/vh));row.style.transform=`scale(${1-p*.05})`;row.style.filter=`brightness(${1-p*.12})`});
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
+</script>
 </body></html>
