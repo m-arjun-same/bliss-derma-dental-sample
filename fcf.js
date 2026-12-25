@@ -273,7 +273,7 @@ function initFooter(root) {
   try {
     gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch { return; }
-  gl.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  gl.setPixelRatio(Math.min(window.innerWidth < 640 ? 1.5 : 2, window.devicePixelRatio || 1));
   gl.setClearColor(0x000000, 0);
   gl.domElement.className = "fcf-canvas";
   stage.appendChild(gl.domElement);
@@ -490,7 +490,8 @@ function initFooter(root) {
   const watch = () => {
     if (dropped) return;
     const r = root.getBoundingClientRect();
-    if (bendFor(r.top, r.height, window.innerHeight) <= 0.015 || r.bottom <= window.innerHeight + 2) {
+    const wr = word ? word.getBoundingClientRect() : r;
+    if (bendFor(r.top, r.height, window.innerHeight) <= 0.45 || wr.top <= window.innerHeight * 0.92 || r.bottom <= window.innerHeight + 2) {
       dropped = true;
       later(curve && !reduced ? 260 : 0, drop);
     }
