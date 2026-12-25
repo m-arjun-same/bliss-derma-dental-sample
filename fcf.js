@@ -11,9 +11,9 @@ const CONFIG = {
   gravity: 2600, bounce: 0.32, wind: 1, density: 1,
   sound: true, volume: 0.4, curve: true, idleHops: true,
   critters: [
-    { shape: "shield",   colors: ["#e8402f", "#2b86d6"], eyes: "pills", size: 1.15, runner: true, split: ["#2b86d6", "#e8402f"] },
-    { shape: "blob",     colors: ["#e4573d", "#ff9e80"], eyes: "short",  size: 1.0 },
-    { shape: "runner",   colors: ["#4b7fe0", "#a8c2f7"], eyes: "pills",  size: 1.05 },
+    { shape: "cube",     colors: ["#f2b705", "#ffd94d"], eyes: "dashes", size: 1.05 },
+    { shape: "flower",   colors: ["#ef6fb0", "#ffb3d9"], eyes: "short",  size: 0.88 },
+    { shape: "cube",     colors: ["#3f8fe0", "#a9d4ff"], eyes: "pills",  size: 1.12 },
     { shape: "triangle", colors: ["#fc3b2f", "#ffa89c"], eyes: "short",  size: 1.05 },
     { shape: "bean",     colors: ["#32b763", "#baf3ca"], eyes: "big",    size: 0.96 },
     { shape: "puff",     colors: ["#a88cf0", "#e6dcff"], eyes: "pills",  size: 0.95 },
