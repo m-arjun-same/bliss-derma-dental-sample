@@ -213,6 +213,21 @@ h2.in .w i{transform:none}
 .row{position:sticky;top:96px}
 .steps{position:relative}.steps:before{content:"";position:absolute;top:-14px;left:0;height:4px;border-radius:4px;background:linear-gradient(90deg,#2E6FA7,#7FC8BC);width:var(--stepfill,0%)}
 @media(max-width:640px){.row{top:76px}.cards3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.scard{min-width:82%;scroll-snap-align:center}}
+
+/* AWESOME layer */
+.hero{background:linear-gradient(135deg,#0E3A5D,#2E6FA7 45%,#5E97BE 75%,#7FC8BC);background-size:220% 220%;animation:heroFlow 14s ease infinite}
+@keyframes heroFlow{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+.chip-float{position:absolute;z-index:3;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;box-shadow:0 14px 34px rgba(10,35,55,.25)}
+.giant-line{overflow:hidden;white-space:nowrap;font-family:"Clash Grotesk";font-size:clamp(70px,13vw,190px);line-height:.95;color:transparent;-webkit-text-stroke:2px rgba(46,111,167,.35);user-select:none}
+.giant-line span{display:inline-block;will-change:transform}
+h2{background:linear-gradient(92deg,#123F63,#2E6FA7 55%,#14707A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2,.cta h2,.mmenu h2{background:none;color:#fff;-webkit-text-fill-color:#fff}
+.why-grid .wcard{background:linear-gradient(160deg,#123F63,#2E6FA7);color:#fff;border:0}
+.why-grid .wcard p{color:rgba(255,255,255,.82)}
+.why-grid .ico{background:rgba(255,255,255,.16);color:#fff}
+.scard{box-shadow:0 24px 60px rgba(18,63,99,.22)}
+.stat b{background:linear-gradient(92deg,#2E6FA7,#7FC8BC);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:640px){.chip-float{display:none}}
 </style></head><body><div id="progress"></div><div id="glow"></div>
 <header class="nav">
 <a class="logo" href="#"><svg viewBox="0 0 64 64" fill="white"><path d="M32 8c4 8 4 16 0 24-4-8-4-16 0-24zM10 20c9 1 16 6 20 14-9-1-16-6-20-14zM54 20c-9 1-16 6-20 14 9-1 16-6 20-14zM14 44c7-3 13-2 18 2-6 4-13 3-18-2zM50 44c-7-3-13-2-18 2 6 4 13 3 18-2z"/></svg>Bliss</a>
@@ -221,7 +236,7 @@ h2.in .w i{transform:none}
 <button class="burger" id="burger" aria-label="Menu">☰</button>
 </header>
 <main>
-<section class="hero">
+<section class="hero"><span class="chip-float" style="top:22%;left:4%">✦ Dental</span><span class="chip-float" style="top:34%;right:4%">✦ Skin</span><span class="chip-float" style="bottom:18%;left:6%">✦ Hair</span>
 <img fetchpriority="high" class="hero-img" src="assets/hero.jpg" alt="Radiant smile and skin at Bliss Bandra">
 <div class="hero-in">
 <span class="tag">Dental · Skin · Hair — Bandra West</span>
@@ -236,7 +251,7 @@ h2.in .w i{transform:none}
 
 <div class="marquee"><div class="track" id="track"></div></div>
 
-<section class="sec about" id="about"><div class="wrap">
+<div class="giant-line"><span id="giantLine">BLISS · SMILE · SKIN · BLISS · SMILE · SKIN ·&nbsp;</span></div><section class="sec about" id="about"><div class="wrap">
 <span class="eyebrow reveal">About Us</span>
 <h2 class="reveal">Find your smile, skin and confidence through personalised dental &amp; aesthetic care</h2>
 <div class="stats">
@@ -435,5 +450,10 @@ if(steps){const r=steps.getBoundingClientRect();steps.style.setProperty('--stepf
 rows.forEach((row,i)=>{const n=rows[i+1];if(!n)return;const r=n.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh-r.top)/vh));row.style.transform=`scale(${1-p*.05})`;row.style.filter=`brightness(${1-p*.12})`});
 }
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
+</script>
+<script>
+const gl=document.getElementById('giantLine');
+addEventListener('scroll',()=>{if(gl)gl.style.transform=`translateX(${-scrollY*.18%900}px)`},{passive:true});
+document.querySelector('.hero').addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);document.querySelectorAll('.chip-float').forEach((c,i)=>c.style.transform=`translate(${x*(14+i*10)}px,${y*(10+i*8)}px)`)});
 </script>
 </body></html>
