@@ -426,7 +426,7 @@ function initFooter(root) {
     shadow.visible = false;
     scene.add(shadow);
     bodies.push(makeBody(unit * 0.68 * k, unit * reach * k));
-    return { shape: spec.shape, reach, outer, inner, eyes, pupils, shadow, u, k, yaw, spin: 0, spinV: 0, sq: 0, sqV: 0, jx: 0, jy: 0, jvx: 0, jvy: 0, blinkAt: 1 + hash(i * 5.5) * 4, blink: -1, lastThud: 0 };
+    return { shape: spec.shape, reach, outer, inner, eyes, pupils, shadow, u, k, yaw, spin: 0, spinV: 0, grow: 1, sq: 0, sqV: 0, jx: 0, jy: 0, jvx: 0, jvy: 0, blinkAt: 1 + hash(i * 5.5) * 4, blink: -1, lastThud: 0 };
   });
 
   // sound: tiny synthesised blips, only after a gesture
@@ -501,7 +501,7 @@ function initFooter(root) {
 
   // pointer: gaze, brushing, grab, throw, click-to-hop
   let hx = -1e4, hy = -1e4, hvx = 0, hvy = 0, lastMove = 0;
-  let grabAt = { x: 0, y: 0 }, moved = false;
+  let grabAt = { x: 0, y: 0 }, moved = false, grabTime = 0, lastTap = { i: -1, t: 0 };
   const local = (e) => {
     const r = stage.getBoundingClientRect();
     return { x: e.clientX - r.left, y: r.bottom - e.clientY };
@@ -514,7 +514,7 @@ function initFooter(root) {
     if (held < 0) root.classList.toggle("fcf-over", bodyAt(bodies, p.x, p.y) >= 0);
   };
   const leave = () => { hx = hy = -1e4; root.classList.remove("fcf-over"); };
-  const dragMove = (e) => { track(e); if (Math.hypot(hx - grabAt.x, hy - grabAt.y) > 6) moved = true; };
+  const dragMove = (e) => { e.preventDefault(); track(e); if (Math.hypot(hx - grabAt.x, hy - grabAt.y) > 6) moved = true; };
   const release = () => {
     window.removeEventListener("pointermove", dragMove);
     window.removeEventListener("pointerup", release);
@@ -526,7 +526,10 @@ function initFooter(root) {
     const b = bodies[i];
     b.held = false;
     if (!moved) {
-      b.vy = 950 + Math.random() * 250;
+      const now = performance.now(), dbl = lastTap.i === i && now - lastTap.t < 340;
+      lastTap = { i, t: now };
+      if (dbl) rigs[i].spinV += 15; /* double-tap flip */
+      b.vy = (dbl ? 1250 : 950) + Math.random() * 250;
       b.vx += (Math.random() - 0.5) * 300;
       b.va += (Math.random() - 0.5) * 9;
       b.onFloor = false;
@@ -540,14 +543,20 @@ function initFooter(root) {
   releaseRef.fn = release;
   const grab = (e) => {
     if (reduced || e.target.closest("a,button,input")) return;
-    const p = local(e), i = bodyAt(bodies, p.x, p.y);
+    const p = local(e);
+    let i = bodyAt(bodies, p.x, p.y);
+    if (i < 0 && e.pointerType === "touch") { /* fat-finger target */
+      let best = 1e9;
+      bodies.forEach((b, j) => { if (!b.live) return; const d = Math.hypot(b.x - p.x, b.y - p.y); if (d < b.r * 1.6 && d < best) { best = d; i = j; } });
+    }
     if (i < 0) return;
     e.preventDefault();
+    try { root.setPointerCapture(e.pointerId); } catch {}
     wake();
     blip(520, 980, 0.07, 0.35);
     held = i;
     bodies[i].held = true;
-    grabAt = p; moved = false;
+    grabAt = p; moved = false; grabTime = performance.now();
     hx = p.x; hy = p.y;
     root.classList.add("fcf-grab");root.style.touchAction="none";
     window.addEventListener("pointermove", dragMove);
@@ -658,10 +667,12 @@ function initFooter(root) {
         r.sq += r.sqV * dt;
       }
       const breath = reduced ? 1 : 1 + Math.sin(time * 2 + b.r) * 0.015;
-      const sy = breath * (1 + r.sq), sx = (2 - breath) * (1 - r.sq * 0.55);
+      const growGoal = held === i ? 1.38 : 1; /* hold to puff up */
+      r.grow += (growGoal - r.grow) * Math.min(1, dt * (held === i ? 3.2 : 7));
+      const sy = breath * (1 + r.sq) * r.grow, sx = (2 - breath) * (1 - r.sq * 0.55) * r.grow;
       r.outer.position.set(b.x, b.y - (1 - sy) * b.r * 0.55, 0);
       r.outer.rotation.z = b.a;
-      r.outer.scale.set(unit * r.k * sx, unit * r.k * sy, unit * r.k);
+      r.outer.scale.set(unit * r.k * sx, unit * r.k * sy, unit * r.k * r.grow);
       const lift = Math.max(0, b.y - b.r - world.floor);
       r.shadow.position.set(b.x, world.floor - 1, -900);
       r.shadow.scale.set(b.r * 2.1 * (1 - Math.min(0.55, lift / 500)), b.r * 0.42, 1);
