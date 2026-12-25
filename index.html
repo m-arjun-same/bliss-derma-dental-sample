@@ -577,29 +577,34 @@ if(window.gsap&&window.ScrollTrigger){
  /* every heading: word flip-up */
  document.querySelectorAll('h2').forEach(h=>{
    gsap.from(h.querySelectorAll('.w i'),{yPercent:125,rotate:7,opacity:0,filter:'blur(6px)',duration:1.05,ease:E,stagger:.055,
-     scrollTrigger:{trigger:h,start:'top 86%',once:true}});
+     immediateRender:false,immediateRender:false,scrollTrigger:{trigger:h,start:'top 90%',once:true}});
  });
  /* THE edit / THE journey: bold word slides, script writes in */
  document.querySelectorAll('.ed-h').forEach(h=>{
    gsap.from(h,{x:-70,opacity:0,filter:'blur(6px)',duration:1.1,ease:E,
-     scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+     immediateRender:false,scrollTrigger:{trigger:h,start:'top 90%',once:true}});
    const em=h.querySelector('em');
    if(em)gsap.from(em,{clipPath:'inset(0 100% 0 0)',duration:1.5,ease:'power2.inOut',delay:.35,
-     scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+     immediateRender:false,scrollTrigger:{trigger:h,start:'top 90%',once:true}});
  });
  /* journey rows text */
  document.querySelectorAll('.mrow').forEach((r,i)=>{
    gsap.from(r.querySelectorAll('.name i,.script i'),{yPercent:120,rotate:5,opacity:0,duration:1,ease:E,stagger:.1,delay:i*.1,
-     scrollTrigger:{trigger:r,start:'top 90%',once:true}});
+     immediateRender:false,scrollTrigger:{trigger:r,start:'top 92%',once:true}});
  });
  /* all other text: h3, paragraphs, eyebrows, list items, chips, faq, stats, captions */
  const txt='h3,.sec p,.eyebrow,.plan li,.chips span,.q,.stat b,.ecard .cap,.doc .plate,.test b,.menu-foot p,.ed-head .side p';
  document.querySelectorAll(txt).forEach(el=>{
    if(el.closest('.hero'))return;
    gsap.from(el,{y:38,opacity:0,rotateX:-38,transformOrigin:'50% 100%',filter:'blur(4px)',duration:.95,ease:E,
-     scrollTrigger:{trigger:el,start:'top 92%',once:true}});
+     immediateRender:false,scrollTrigger:{trigger:el,start:'top 94%',once:true}});
  });
  /* cards/panels gentle rise (not text) */
+ addEventListener('load',()=>ScrollTrigger.refresh());
+ setInterval(()=>{document.querySelectorAll('h2 .w i,h3,.sec p,.eyebrow,.ed-h,.mrow .name i,.mrow .script i').forEach(el=>{
+   const r=el.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0&&+getComputedStyle(el).opacity<0.05)
+     gsap.to(el,{opacity:1,y:0,yPercent:0,rotate:0,filter:'blur(0px)',duration:.4,overwrite:true,clearProps:'transform,filter'});});},1600);
  ScrollTrigger.batch('.scard,.wcard,.plan,.doc,.test,.stat,.panel,.ecard',{start:'top 92%',once:true,
    onEnter:els=>gsap.from(els,{y:56,opacity:0,scale:.965,duration:1,ease:E,stagger:.09,overwrite:true})});
 }
