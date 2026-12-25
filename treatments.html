@@ -180,4 +180,19 @@ document.querySelectorAll('.item').forEach(it=>{const a=it.querySelector('.a'),s
  it.querySelector('.q').onclick=()=>{const open=a.style.maxHeight&&a.style.maxHeight!=='0px';
  document.querySelectorAll('.a').forEach(x=>x.style.maxHeight='0px');document.querySelectorAll('.q span').forEach(x=>x.textContent='+');
  if(!open){a.style.maxHeight=a.scrollHeight+'px';s.textContent='−'}}});
-</script></body></html>
+</script>
+<script>
+// treatment deck autoplay carousel (pauses on touch/hover/flip)
+(()=>{const deck=document.querySelector('.deck');if(!deck)return;let timer;
+ const step=()=>{const c=deck.querySelector('.card');return c?c.offsetWidth+22:340};
+ const advance=()=>{if(deck.querySelector('.card.flipped'))return;
+   if(deck.scrollLeft+deck.clientWidth>=deck.scrollWidth-30)deck.scrollTo({left:0,behavior:'smooth'});
+   else deck.scrollBy({left:step(),behavior:'smooth'})};
+ const start=()=>{clearInterval(timer);timer=setInterval(advance,3600)};
+ const stop=()=>clearInterval(timer);
+ deck.addEventListener('pointerdown',stop);deck.addEventListener('pointerup',start);
+ deck.addEventListener('mouseenter',stop);deck.addEventListener('mouseleave',start);
+ start();
+})();
+</script>
+</body></html>
