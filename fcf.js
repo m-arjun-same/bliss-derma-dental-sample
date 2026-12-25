@@ -518,7 +518,7 @@ function initFooter(root) {
     window.removeEventListener("pointermove", dragMove);
     window.removeEventListener("pointerup", release);
     window.removeEventListener("pointercancel", release);
-    root.classList.remove("fcf-grab");
+    root.classList.remove("fcf-grab");root.style.touchAction="";
     const i = held;
     held = -1;
     if (i < 0) return;
@@ -548,7 +548,7 @@ function initFooter(root) {
     bodies[i].held = true;
     grabAt = p; moved = false;
     hx = p.x; hy = p.y;
-    root.classList.add("fcf-grab");
+    root.classList.add("fcf-grab");root.style.touchAction="none";
     window.addEventListener("pointermove", dragMove);
     window.addEventListener("pointerup", release);
     window.addEventListener("pointercancel", release);
