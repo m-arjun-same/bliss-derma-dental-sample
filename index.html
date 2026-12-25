@@ -187,6 +187,12 @@ footer{background:linear-gradient(180deg,#5E97BE,#2E6FA7 60%,#1D5A8C);color:#fff
 .rev-dots i.on{width:30px;background:var(--blue)}
 @media(max-width:900px){.test{flex-basis:86%}}
 
+
+.mmenu{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#174A73,#2E6FA7);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:32px;gap:6px;opacity:0;pointer-events:none;transition:.35s}
+.mmenu.open{opacity:1;pointer-events:auto}
+.mmenu a{font-family:"Clash Grotesk";font-size:40px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.mmenu .close{position:absolute;top:18px;right:22px;font-size:34px;background:none;border:0;color:#fff;cursor:pointer}
+.mmenu .book{margin-top:26px;background:#fff;color:var(--deep);text-align:center;border-radius:999px;font-size:20px;font-family:"General Sans";font-weight:700;padding:16px}
 </style></head><body><div id="progress"></div><div id="glow"></div>
 <header class="nav">
 <a class="logo" href="#"><svg viewBox="0 0 64 64" fill="white"><path d="M32 8c4 8 4 16 0 24-4-8-4-16 0-24zM10 20c9 1 16 6 20 14-9-1-16-6-20-14zM54 20c-9 1-16 6-20 14 9-1 16-6 20-14zM14 44c7-3 13-2 18 2-6 4-13 3-18-2zM50 44c-7-3-13-2-18 2 6 4 13 3 18-2z"/></svg>Bliss</a>
@@ -343,7 +349,7 @@ document.querySelectorAll('.item').forEach(it=>{const a=it.querySelector('.a'),s
  it.querySelector('.q').onclick=()=>{const open=a.style.maxHeight&&a.style.maxHeight!=='0px';
  document.querySelectorAll('.a').forEach(x=>x.style.maxHeight='0px');document.querySelectorAll('.q span').forEach(x=>x.textContent='+');
  if(!open){a.style.maxHeight=a.scrollHeight+'px';s.textContent='−'}}});
-document.getElementById('burger').onclick=()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+const mm=document.getElementById('mmenu');document.getElementById('burger').onclick=()=>mm.classList.add('open');document.getElementById('mclose').onclick=()=>mm.classList.remove('open');mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
 addEventListener('scroll',()=>{const img=document.querySelector('.hero-img');if(scrollY<innerHeight)img.style.transform=`translateY(${scrollY*.12}px)`},{passive:true});
 </script>
 <script>
@@ -385,4 +391,7 @@ if(matchMedia('(pointer:fine)').matches){
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 <script type="module" src="fcf.js?v=8"></script>
+<div class="mmenu" id="mmenu"><button class="close" id="mclose" aria-label="Close menu">×</button>
+<a href="#">Home</a><a href="#about">About</a><a href="treatments.html">Treatments</a><a href="#doctors">Doctors</a><a href="#contact">Contact</a>
+<a class="book" href="https://wa.me/917045218504?text=Hi%20Bliss%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a></div>
 </body></html>
