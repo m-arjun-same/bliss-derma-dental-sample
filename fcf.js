@@ -722,6 +722,8 @@ function initFooter(root) {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".fcf-root").forEach(initFooter));
+} else {
   document.querySelectorAll(".fcf-root").forEach(initFooter);
-});
+}
