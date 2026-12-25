@@ -187,17 +187,6 @@ footer{background:linear-gradient(180deg,#5E97BE,#2E6FA7 60%,#1D5A8C);color:#fff
 .rev-dots i.on{width:30px;background:var(--blue)}
 @media(max-width:900px){.test{flex-basis:86%}}
 
-/* Golden Glow puffy critter letters */
-.puff-stage{position:relative;height:270px;max-width:900px;margin:26px auto 0;touch-action:none;overflow:hidden}
-.puff{position:absolute;width:118px;height:118px;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;display:grid;place-items:center;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:inset -14px -18px 34px rgba(0,0,0,.22),inset 12px 14px 26px rgba(255,255,255,.45),0 22px 34px rgba(10,35,55,.35);will-change:transform}
-.puff:active{cursor:grabbing}
-.puff b{font-family:"Clash Grotesk";font-size:58px;font-weight:600;color:rgba(255,255,255,.96);text-shadow:0 3px 0 rgba(0,0,0,.16);pointer-events:none;transform:translateY(14px)}
-.puff .eyes{position:absolute;top:26px;display:flex;gap:16px;pointer-events:none}
-.puff .eyes i{width:17px;height:21px;background:#fff;border-radius:50%;position:relative;box-shadow:inset 0 -3px 5px rgba(0,0,0,.15)}
-.puff .eyes i::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#17222b;left:4.5px;top:7px}
-.puff::before{content:"";position:absolute;inset:-7px;border-radius:inherit;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.28) 0 4deg,transparent 4deg 11deg);-webkit-mask:radial-gradient(closest-side,transparent 82%,#000 84%);mask:radial-gradient(closest-side,transparent 82%,#000 84%);pointer-events:none}
-.puff-hint{text-align:center;color:rgba(255,255,255,.75);font-size:14px;margin-top:4px}
-@media(max-width:700px){.puff-stage{height:210px}.puff{width:78px;height:78px}.puff b{font-size:38px;transform:translateY(10px)}.puff .eyes{top:16px;gap:10px}.puff .eyes i{width:12px;height:15px}}
 </style></head><body><div id="progress"></div><div id="glow"></div>
 <header class="nav">
 <a class="logo" href="#"><svg viewBox="0 0 64 64" fill="white"><path d="M32 8c4 8 4 16 0 24-4-8-4-16 0-24zM10 20c9 1 16 6 20 14-9-1-16-6-20-14zM54 20c-9 1-16 6-20 14 9-1 16-6 20-14zM14 44c7-3 13-2 18 2-6 4-13 3-18-2zM50 44c-7-3-13-2-18 2 6 4 13 3 18-2z"/></svg>Bliss</a>
@@ -327,15 +316,17 @@ footer{background:linear-gradient(180deg,#5E97BE,#2E6FA7 60%,#1D5A8C);color:#fff
 <div class="item"><button class="q">Where is the clinic?<span>+</span></button><div class="a"><p>2nd Floor, 6 Hilton Apartment, 35-A Hill Road, opposite Elco Shopping Centre, Bandra West, Mumbai 400050 — a short walk from Bandra station.</p></div></div>
 </div></div></section>
 </main>
-<footer id="contact">
-<div class="foot-top">
-<div><a class="logo" href="#">Bliss</a><p>Excellence is our speciality.</p></div>
-<div><p>2nd Floor, 6 Hilton Apartment<br>35-A Hill Road, Opp. Elco Shopping Centre<br>Bandra West, Mumbai 400050</p></div>
-<div><p>Mon–Fri · 10 AM – 8 PM<br>Sat–Sun · 10 AM – 7 PM</p></div>
-<div><a href="https://wa.me/917045218504" target="_blank" rel="noopener">WhatsApp · +91 70452 18504</a><a href="tel:+919322122111">Call · +91 93221 22111</a><a href="mailto:blisskindental1@gmail.com">blisskindental1@gmail.com</a><a href="treatments.html">All Treatments →</a></div>
-</div>
-<div class="puff-stage" id="puffStage" aria-label="Playful Bliss letters"></div><p class="puff-hint">drag the letters · tap to hop · hold to puff · double-tap to flip</p><div class="giant">Bliss</div>
-<div class="bar"><span>© 2026 Bliss Skin &amp; Dental Polyclinic</span><span>Dental · Skin · Hair — Bandra West</span></div>
+<footer class="fcf-root" id="contact">
+<style>.fcf-root{position:relative;overflow:hidden;width:100%;box-sizing:border-box;padding:72px clamp(20px,5vw,64px) 0;border-top:1px solid var(--color-border);background:var(--color-background);color:var(--color-foreground);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}.fcf-root *,.fcf-root *::before,.fcf-root *::after{box-sizing:border-box}.fcf-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:48px}.fcf-name{margin:0;font-family:var(--serif);font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.02em}.fcf-tag{margin:8px 0 0;max-width:26ch;font-size:15px;line-height:1.5;color:var(--color-muted-foreground)}.fcf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.fcf-ct{margin:0 0 14px;font-size:13px;line-height:1.2;color:var(--color-muted-foreground)}.fcf-list{margin:0;padding:0;list-style:none}.fcf-list li{margin:0;line-height:1.3}.fcf-list li+li{margin-top:10px}.fcf-link{position:relative;z-index:3;color:var(--color-foreground);text-decoration:none;font-size:15px;transition:color .2s ease}.fcf-link:hover{color:var(--color-muted-foreground)}.fcf-link:focus-visible,.fcf-again:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:2px}.fcf-bottom{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 24px;margin-top:64px;padding-top:20px;border-top:1px solid var(--color-border);font-size:13px;line-height:1.3;color:var(--color-muted-foreground)}.fcf-legal{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:20px}.fcf-legal .fcf-link{font-size:13px;color:var(--color-muted-foreground)}.fcf-legal .fcf-link:hover{color:var(--color-foreground)}.fcf-again{margin:0;padding:0;border:0;background:none;font:inherit;line-height:inherit;color:var(--color-foreground);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--color-border);transition:text-decoration-color .2s ease}.fcf-again:hover{text-decoration-color:currentColor}.fcf-word{position:relative;z-index:1;display:block;left:50%;width:max-content;margin:clamp(48px,7vw,110px) 0 0;padding:0 .065em .05em 0;transform:translateX(-50%);font-size:22vw;font-weight:400;letter-spacing:-.065em;line-height:.82;white-space:nowrap;color:var(--color-foreground);user-select:none;-webkit-user-select:none;font-family:var(--serif)}.fcf-ch{display:inline-block;transform-origin:50% 0}.fcf-stage{position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s ease}.fcf-stage.fcf-ready{opacity:1}.fcf-canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}.fcf-haze{position:absolute;left:0;right:0;top:0;height:150px;z-index:2;pointer-events:none}.fcf-haze i{position:absolute;inset:0}.fcf-haze i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%)}.fcf-haze i:nth-child(2){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 0%,#000 30%,transparent 70%);mask-image:linear-gradient(#000 0%,#000 30%,transparent 70%)}.fcf-haze i:nth-child(3){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 0%,transparent 45%);mask-image:linear-gradient(#000 0%,transparent 45%)}.fcf-haze::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--color-background),transparent 38%)}.fcf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media (hover:hover) and (pointer:fine){.fcf-root.fcf-over{cursor:grab}}.fcf-root.fcf-grab,.fcf-root.fcf-grab *{cursor:grabbing !important;user-select:none;-webkit-user-select:none}@media (max-width:760px){.fcf-top{grid-template-columns:minmax(0,1fr);gap:36px}.fcf-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}@media (prefers-reduced-motion:reduce){.fcf-stage,.fcf-link,.fcf-again{transition:none}}.fcf-root{--color-background:#F2F9FF;--color-foreground:#00193C;--color-border:rgba(0,25,60,.16);--color-muted-foreground:rgba(0,25,60,.62);--color-primary:#1E6DEB}.fcf-word{color:#003D8F}</style>
+<div class="fcf-top"><div><p class="fcf-name">Bliss</p>
+<p class="fcf-tag">Skin, hair &amp; dental clinic on Hill Road, Bandra West — excellence is our speciality.</p></div>
+<nav class="fcf-cols" aria-label="Footer"><div><p class="fcf-ct">Explore</p><ul class="fcf-list"><li><a class="fcf-link" href="#">Home</a></li><li><a class="fcf-link" href="#about">About</a></li><li><a class="fcf-link" href="treatments.html">Treatments</a></li><li><a class="fcf-link" href="#doctors">Doctors</a></li></ul></div><div><p class="fcf-ct">Treatments</p><ul class="fcf-list"><li><a class="fcf-link" href="treatments.html">Dental &amp; Orthodontics</a></li><li><a class="fcf-link" href="treatments.html">Skin &amp; Aesthetics</a></li><li><a class="fcf-link" href="treatments.html">Hair Care</a></li><li><a class="fcf-link" href="treatments.html">All Treatments</a></li></ul></div><div><p class="fcf-ct">Visit</p><ul class="fcf-list"><li><a class="fcf-link" href="https://wa.me/917045218504" target="_blank" rel="noopener">WhatsApp +91 70452 18504</a></li><li><a class="fcf-link" href="tel:+919322122111">Call +91 93221 22111</a></li><li><a class="fcf-link" href="mailto:blisskindental1@gmail.com">blisskindental1@gmail.com</a></li><li><a class="fcf-link" href="https://www.google.com/maps/search/?api=1&query=Bliss+Skin+Dental+Hill+Road+Bandra+West+Mumbai" target="_blank" rel="noopener">35-A Hill Road, Bandra West</a></li></ul></div></nav></div>
+<div class="fcf-bottom"><span>© 2026 Bliss Skin &amp; Dental Polyclinic · Mon–Fri 10–8 · Sat–Sun 10–7</span>
+<span class="fcf-legal"><button type="button" class="fcf-again">Drop them again</button></span></div>
+<div class="fcf-word" role="img" aria-label="BLISS"><span class="fcf-ch" aria-hidden="true">B</span><span class="fcf-ch" aria-hidden="true">L</span><span class="fcf-ch" aria-hidden="true">I</span><span class="fcf-ch" aria-hidden="true">S</span><span class="fcf-ch" aria-hidden="true">S</span></div>
+<div class="fcf-stage" aria-hidden="true"></div>
+<div class="fcf-haze" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="fcf-sr">Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop.</p>
 </footer>
 <script>
 const words=['Dental','Orthodontics','Skin','Laser','Hair','Smile Design','Confidence'];
@@ -360,7 +351,7 @@ addEventListener('scroll',()=>{const img=document.querySelector('.hero-img');if(
 addEventListener('scroll',()=>{const h=document.documentElement;
  document.getElementById('progress').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
  document.querySelector('.nav').classList.toggle('scrolled',scrollY>innerHeight*.72);
- document.querySelector('.giant').style.letterSpacing=(scrollY>h.scrollHeight-innerHeight-700?'0.01em':'-.02em');
+ 
 },{passive:true});
 // cursor glow + magnetic buttons + card tilt (desktop)
 if(matchMedia('(pointer:fine)').matches){
@@ -392,35 +383,6 @@ if(matchMedia('(pointer:fine)').matches){
 })();
 </script>
 
-<script>
-// Golden Glow puffy critter letters — BLISS edition
-(()=>{const stage=document.getElementById('puffStage');if(!stage)return;
- const letters='BLISS'.split(''),colors=['#F4B942','#EF6F8B','#3E92CC','#35B5A5','#8B6FD8'];
- const items=letters.map((ch,i)=>{const el=document.createElement('div');el.className='puff';
-  el.style.background=`radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),transparent 42%),${colors[i]}`;
-  el.innerHTML=`<span class="eyes"><i></i><i></i></span><b>${ch}</b>`;stage.appendChild(el);
-  return{el,x:0,y:0,vx:0,vy:0,r:0,vr:0,scale:1,home:0,drag:false,down:0,moved:0,lastTap:0}});
- const size=()=>items[0].el.offsetWidth;
- function layout(){const w=stage.clientWidth,h=stage.clientHeight,s=size(),gap=Math.min(28,(w-s*5)/6);
-  items.forEach((it,i)=>{it.home=gap+i*(s+gap);if(!it.placed){it.x=it.home;it.y=h-s-14;it.placed=true}})}
- layout();addEventListener('resize',layout);
- items.forEach(it=>{let px,py,lx,ly,lt;
-  it.el.addEventListener('pointerdown',e=>{it.drag=true;it.moved=0;it.down=performance.now();px=e.clientX-it.x;py=e.clientY-it.y;lx=e.clientX;ly=e.clientY;lt=performance.now();it.el.setPointerCapture(e.pointerId)});
-  it.el.addEventListener('pointermove',e=>{if(!it.drag)return;const now=performance.now(),dt=Math.max(now-lt,1);
-   it.vx=(e.clientX-lx)/dt*16;it.vy=(e.clientY-ly)/dt*16;lx=e.clientX;ly=e.clientY;lt=now;
-   it.moved+=Math.abs(it.vx)+Math.abs(it.vy);it.x=e.clientX-px;it.y=e.clientY-py;
-   if(now-it.down>350)it.scale=Math.min(it.scale+.03,1.45)});
-  it.el.addEventListener('pointerup',()=>{it.drag=false;const held=performance.now()-it.down,now=performance.now();
-   if(it.scale>1.1){it.scale=1;it.vy=-9}
-   else if(it.moved<14){if(now-it.lastTap<380){it.vr=22;it.vy=-11}else it.vy=-12;it.lastTap=now}});});
- (function tick(){const w=stage.clientWidth,h=stage.clientHeight,s=size();
-  items.forEach(it=>{if(!it.drag){it.vy+=.55;it.x+=it.vx;it.y+=it.vy;it.r+=it.vr;it.vr*=.92;
-    it.vx*=.985;it.vx+=(it.home-it.x)*.004;
-    if(it.y>h-s-8){it.y=h-s-8;it.vy*=-.52;if(Math.abs(it.vy)<2.2)it.vy=0;it.vx*=.9}
-    if(it.x<2){it.x=2;it.vx*=-.6}if(it.x>w-s-2){it.x=w-s-2;it.vx*=-.6}
-    if(Math.abs(it.vy)<.2&&it.y>=h-s-9)it.r*=.9}
-   it.el.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.r}deg) scale(${it.scale})`});
-  requestAnimationFrame(tick)})();
-})();
-</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
+<script>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();import('./fcf.js')}},{rootMargin:'600px'}).observe(document.querySelector('.fcf-root'))</script>
 </body></html>
