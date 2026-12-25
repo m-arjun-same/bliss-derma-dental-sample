@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treatments · Bliss Derma Dental, Bandra</title>
+<meta name="description" content="Dental, skin and hair treatments at Bliss Skin & Dental Polyclinic, Hill Road, Bandra West. Braces, aligners, implants, laser, HydraFacial, Botox and more.">
+<meta property="og:title" content="Treatments · Bliss Derma Dental, Bandra">
+<meta property="og:description" content="Pick a treatment. Flip the card. Book on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://m-arjun-same.github.io/bliss-derma-dental-sample/assets/t-smile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://m-arjun-same.github.io/bliss-derma-dental-sample/assets/t-smile.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230C3436'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23F6F1E9' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0C3436;--teal:#14707A;--aqua:#7FC8BC;--coral:#E76F51;--ivory:#F6F1E9;--mut:#5E6E6C}
+html{scroll-behavior:smooth}body{font-family:Figtree,system-ui,sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px clamp(18px,4vw,44px);background:rgba(246,241,233,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(12,52,54,.1)}
+.brand{display:flex;align-items:center;gap:11px;font-family:Fraunces,serif;font-weight:800;font-size:23px;line-height:1}
+.brand i{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--ivory);display:grid;place-items:center;font-style:normal;font-size:21px}
+.brand small{display:block;font-family:Figtree;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-top:3px}
+.nav-links{display:flex;gap:26px;font-weight:700}.nav-links a:hover{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--coral);color:#fff;font-weight:800;padding:13px 22px;border-radius:999px;box-shadow:0 12px 26px rgba(231,111,81,.35)}
+.btn:hover{background:#d95d3f}.btn i{width:8px;height:8px;border-radius:50%;background:#fff}
+.hero{padding:138px 24px 26px;text-align:center}
+.eyebrow{letter-spacing:.4em;font-size:11px;font-weight:800;color:var(--teal);text-transform:uppercase}
+h1{font-family:Fraunces,serif;font-size:clamp(52px,8.5vw,104px);line-height:.94;letter-spacing:-.02em;font-weight:800;margin-top:16px}
+h1 em{font-style:italic;color:var(--coral)}
+.sub{max-width:640px;margin:20px auto 0;color:var(--mut);font-size:18px;line-height:1.55}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.filters button{padding:11px 22px;border-radius:999px;border:1.5px solid rgba(12,52,54,.25);font-weight:800;color:var(--ink);background:#fff}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.deck-wrap{position:relative;max-width:1360px;margin:26px auto 0}
+.deck{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 6vw 34px;scrollbar-width:none;-webkit-overflow-scrolling:touch;perspective:1600px}
+.deck::-webkit-scrollbar{display:none}
+.arrow{position:absolute;top:44%;z-index:5;width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 16px 34px rgba(12,52,54,.3)}
+.arrow:hover{background:var(--coral)}.arrow.prev{left:8px}.arrow.next{right:8px}
+.progress{width:min(420px,70vw);height:5px;border-radius:99px;background:#ddd3c2;margin:0 auto;overflow:hidden}
+.progress i{display:block;height:100%;width:10%;background:var(--coral);border-radius:99px;transition:width .2s}
+.hint{margin:22px 0 64px;text-align:center;color:var(--mut);font-weight:800;letter-spacing:.22em;font-size:11px;text-transform:uppercase}
+.card{position:relative;flex:0 0 308px;height:572px;scroll-snap-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.card.hide{display:none}.card.flipped{transform:scale(1.03);z-index:3}
+.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.8,.25,1)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 26px 50px rgba(12,52,54,.22);text-align:left}
+.front{color:#fff;background:linear-gradient(165deg,#14707A,#0C3436 72%)}
+.card[data-cat="Skin"] .front{background:linear-gradient(165deg,#C96F4A,#8F4526 75%)}
+.card[data-cat="Hair"] .front{background:linear-gradient(165deg,#7A6A9E,#4C3F6E 75%)}
+.ghost{position:absolute;top:2px;left:16px;font-family:Fraunces,serif;font-size:100px;font-weight:800;line-height:1;color:rgba(255,255,255,.25)}
+.pill{position:absolute;top:24px;left:24px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.flip{position:absolute;top:20px;right:20px;z-index:2;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center;font-size:18px;color:#fff}
+.card-name{position:absolute;top:118px;left:24px;right:18px;z-index:2;font-family:Fraunces,serif;font-size:41px;line-height:1.02;font-weight:800;letter-spacing:-.01em}
+.photo{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;object-fit:cover;object-position:center 28%;border-radius:24px 24px 0 0}
+.spec{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 22px 18px;background:rgba(8,32,34,.88);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.spec b{display:block;font-size:15px;line-height:1.35}.spec span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:800}
+.book{flex:none;background:var(--coral);color:#fff;font-weight:800;padding:12px 19px;border-radius:999px}
+.book:hover{background:#d95d3f}
+.back{transform:rotateY(180deg);background:var(--ink);color:#fff;padding:30px 26px;display:flex;flex-direction:column}
+.back .no{color:var(--aqua);font-weight:800;letter-spacing:.3em;font-size:12px}
+.back h3{font-family:Fraunces,serif;font-size:34px;line-height:1.03;margin:10px 0 5px}
+.back .tag{color:rgba(255,255,255,.65);margin-bottom:8px}
+.back h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--aqua);margin:16px 0 8px}
+.back ul{list-style:none}.back li{padding:7px 0 7px 24px;position:relative;color:rgba(255,255,255,.92);line-height:1.4;border-bottom:1px solid rgba(255,255,255,.1)}
+.back li::before{content:"✓";position:absolute;left:0;color:var(--coral);font-weight:800}
+.rows div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+.rows span{color:rgba(255,255,255,.75)}.rows b{text-align:right}
+.back .book{margin-top:auto;text-align:center;padding:16px;font-size:16px}
+.back .note{margin-top:12px;font-size:13px;color:rgba(255,255,255,.55);text-align:center}
+.doctors{max-width:1080px;margin:0 auto 76px;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.doc{background:#fff;border-radius:26px;padding:28px;box-shadow:0 18px 40px rgba(12,52,54,.1)}
+.doc small{letter-spacing:.26em;text-transform:uppercase;color:var(--teal);font-weight:800;font-size:11px}
+.doc h3{font-family:Fraunces,serif;font-size:30px;margin:8px 0}.doc p{color:var(--mut);line-height:1.6}
+.faq{background:var(--ink);color:#fff;padding:84px 24px}
+.faq .in{max-width:920px;margin:auto}.faq h2{font-family:Fraunces,serif;font-size:clamp(40px,6vw,64px);line-height:1}
+.faq h2 em{color:var(--aqua);font-style:italic}
+.item{background:#fff;color:#14201f;border-radius:22px;margin-top:12px;overflow:hidden}
+.q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;padding:21px 22px;font-family:Fraunces,serif;font-size:clamp(19px,3vw,26px);font-weight:650}
+.q span{flex:none;width:44px;height:44px;border-radius:50%;background:#F3D9CF;color:var(--coral);display:grid;place-items:center;font-family:Figtree;font-weight:800}
+.a{max-height:0;overflow:hidden;transition:max-height .45s ease}.a p{padding:0 22px 24px;color:#43514f;line-height:1.65}
+.cta{text-align:center;margin-top:62px}.cta h3{font-family:Fraunces,serif;font-size:clamp(40px,6.5vw,74px);line-height:.98}
+.cta h3 em{color:var(--aqua);font-style:italic}.cta .btn{margin-top:26px}.cta .call{display:block;margin-top:16px;color:rgba(255,255,255,.8);font-weight:700}
+footer{background:#082426;color:#fff;padding:56px clamp(22px,5vw,64px) 30px}
+.foot{display:flex;flex-wrap:wrap;gap:34px;justify-content:space-between}
+.foot h3{font-family:Fraunces,serif;font-size:34px}.foot p,.foot a{color:rgba(255,255,255,.75);line-height:1.7;display:block}
+.bar{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:rgba(255,255,255,.55);font-size:14px}
+@media(max-width:900px){.nav-links{display:none}.arrow{display:none}.nav{padding:12px 16px}.brand{font-size:20px;flex:none}.brand i{width:38px;height:38px;flex:none}.brand small{display:none}.nav .btn{padding:11px 16px;font-size:14px;white-space:nowrap}.back{padding:24px 22px}.back h3{font-size:30px}.back li{padding:5px 0 5px 22px;font-size:15px}.back h4{margin:12px 0 6px}.rows div{padding:6px 0;font-size:15px}.hero{padding:112px 20px 20px}h1{font-size:54px}.sub{font-size:16px}.deck{padding:12px 7vw 28px;gap:16px}.card{flex-basis:79vw;max-width:342px;height:min(600px,74svh)}.card-name{font-size:39px}.doctors{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card-inner,.card{transition:none}}
+</style></head><body>
+<header class="nav">
+<a class="brand" href="#"><i>B</i><span>Bliss<small>Derma · Dental · Bandra</small></span></a>
+<nav class="nav-links"><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#faq">Questions</a></nav>
+<a class="btn" href="https://wa.me/917045218504?text=Hi%20Bliss%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener"><i></i>Book on WhatsApp</a>
+</header>
+<main>
+<section class="hero" id="treatments">
+<p class="eyebrow">Bliss Skin &amp; Dental · Hill Road, Bandra West</p>
+<h1>Pick a treatment.<br><em>Flip it.</em></h1>
+<p class="sub">Dental, skin and hair — under one roof since 2016. Tap a card: the back shows what is included and how booking works. Assessment first, written estimate before treatment starts.</p>
+<div class="filters" id="filters">
+<button class="on" data-f="All">All treatments</button><button data-f="Dental">Dental</button><button data-f="Skin">Skin</button><button data-f="Hair">Hair</button>
+</div>
+</section>
+<div class="deck-wrap">
+<button class="arrow prev" id="prev" aria-label="Previous cards">←</button>
+<div class="deck" id="deck"></div>
+<button class="arrow next" id="next" aria-label="Next cards">→</button>
+</div>
+<div class="progress"><i id="bar"></i></div>
+<p class="hint">← swipe · tap a card to flip →</p>
+
+<section class="doctors" id="doctors">
+<div class="doc"><small>Dental &amp; Orthodontics</small><h3>Dr. Farhan Parkar</h3><p>BDS, MDS (Orthodontics). Braces and clear aligners planned by a specialist orthodontist — not a general-practice add-on. Registered with the Maharashtra State Dental Council.</p></div>
+<div class="doc"><small>Skin &amp; Aesthetics</small><h3>Dr. Afsha Haji</h3><p>Cosmetologist and aesthetic dermatologist. Skin, hair and injectable treatments planned for your skin type, with honest advice on what will — and will not — work.</p></div>
+</section>
+
+<section class="faq" id="faq"><div class="in">
+<h2>Good <em>questions</em></h2><div style="height:26px"></div>
+<div class="item"><button class="q">Do I need an appointment?<span>+</span></button><div class="a"><p>Yes for routine treatment. For a dental emergency — severe pain, swelling, a broken or knocked-out tooth — call or WhatsApp first so it can be triaged.</p></div></div>
+<div class="item"><button class="q">How much will treatment cost?<span>+</span></button><div class="a"><p>It depends on what the assessment finds, so prices are not published as guesses. You get a written estimate before treatment starts, and you are told if the plan changes.</p></div></div>
+<div class="item"><button class="q">Can I do skin and dental in one visit?<span>+</span></button><div class="a"><p>Often yes — it is one of the real advantages of both specialties in one clinic. Mention it when booking so enough time is kept for you.</p></div></div>
+<div class="item"><button class="q">Where exactly is the clinic?<span>+</span></button><div class="a"><p>2nd Floor, 6 Hilton Apartment, 35-A Hill Road, opposite Elco Shopping Centre, Bandra West, Mumbai 400050 — a short walk from Bandra station.</p></div></div>
+<div class="cta"><h3>Your smile.<br><em>Your skin. Bliss.</em></h3>
+<a class="btn" href="https://wa.me/917045218504?text=Hi%20Bliss%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener"><i></i>Book on WhatsApp →</a>
+<a class="call" href="tel:+919322122111">or call +91 93221 22111</a></div>
+</div></section>
+</main>
+<footer><div class="foot">
+<div><h3>Bliss Derma Dental</h3><p>Excellence is our speciality.</p></div>
+<div><p>2nd Floor, 6 Hilton Apartment<br>35-A Hill Road, Opp. Elco Shopping Centre<br>Bandra West, Mumbai 400050</p></div>
+<div><p>Mon–Fri · 10 AM – 8 PM<br>Sat–Sun · 10 AM – 7 PM</p></div>
+<div><a href="https://wa.me/917045218504" target="_blank" rel="noopener">WhatsApp · +91 70452 18504</a><a href="tel:+919322122111">Call · +91 93221 22111</a><a href="mailto:blisskindental1@gmail.com">blisskindental1@gmail.com</a></div>
+</div><div class="bar"><span>© 2026 Bliss Skin &amp; Dental Polyclinic</span><span>Dental · Skin · Hair — Bandra West</span></div></footer>
+<script>
+const WA='https://wa.me/917045218504?text=';
+const T=[
+{n:'Dental check & cleaning',c:'Dental',tag:'Start here, stay ahead',img:'assets/t-dental.jpg',inc:['Full examination','Professional cleaning','X-rays where needed','Written plan with costs'],rows:[['First step','Assessment'],['Estimate','Written, before treatment']]},
+{n:'Braces & clear aligners',c:'Dental',tag:'By an MDS orthodontist',img:'assets/t-aligners.jpg',inc:['Specialist orthodontic planning','Metal & ceramic braces','Clear aligners','Bite correction'],rows:[['Planned by','Dr. Farhan Parkar, MDS'],['Timeline','After records']]},
+{n:'Dental implants',c:'Dental',tag:'Replace what is missing',img:'assets/t-implants.jpg',inc:['Titanium implants','Crowns & bridges','Dentures','Failed-implant care'],rows:[['Planning','Bone & gum check first'],['Estimate','Written, before treatment']]},
+{n:'Root canal treatment',c:'Dental',tag:'Save the tooth',img:'assets/t-root.jpg',inc:['Infected pulp removed','Tooth sealed & kept','Crown where needed','Pain triaged fast'],rows:[['Visits','Usually 1–2'],['Emergency','Call / WhatsApp first']]},
+{n:'Smile design & whitening',c:'Dental',tag:'Cosmetic dentistry',img:'assets/t-smile.jpg',inc:['Teeth whitening','Veneers & bonding','Full smile design','Sequenced with skin care'],rows:[['First step','Smile assessment'],['Options','Least invasive first']]},
+{n:'Laser hair reduction',c:'Skin',tag:'Settings for your skin type',img:'assets/t-laser.jpg',inc:['Face, underarms, arms & legs','Protocols by skin type','Patch test where needed','Course + maintenance plan'],rows:[['Sessions','Planned at assessment'],['Sun care','Non-negotiable']]},
+{n:'HydraFacial & medical facials',c:'Skin',tag:'Glow, no downtime',img:'assets/t-facial.jpg',inc:['Deep cleanse & hydration','Dullness & congestion','Event-ready glow','Chosen for your skin'],rows:[['Downtime','None'],['Same visit','Often possible']]},
+{n:'Botox & dermal fillers',c:'Skin',tag:'Lines & volume, honestly',img:'assets/t-botox.jpg',inc:['Botulinum toxin','Dermal & lip fillers','Realistic expectations','By aesthetic dermatologist'],rows:[['First step','Consultation'],['Results','Explained before you start']]},
+{n:'Acne & acne scars',c:'Skin',tag:'Cause first, then treatment',img:'assets/t-acne.jpg',inc:['Medical acne treatment','Scar-type based plan','Peels & microneedling','Prescription care where needed'],rows:[['Active acne','Treated medically first'],['Scars','Course over months']]},
+{n:'Pigmentation & chemical peels',c:'Skin',tag:'Even tone, safely',img:'assets/t-peel.jpg',inc:['Sun damage & melasma','Post-acne marks','Peels at the right depth','Care for Indian skin tones'],rows:[['Approach','Gradual & safe'],['Sun protection','Decides the result']]},
+{n:'Hair fall & PRP',c:'Hair',tag:'Restore & retain',img:'assets/t-prp.jpg',inc:['Hair-loss assessment','PRP treatment','Medical causes checked','Maintenance plan'],rows:[['First step','Scalp assessment'],['Sessions','Planned for you']]},
+{n:'Laser tattoo removal',c:'Skin',tag:'Realistic, session by session',img:'assets/t-tattoo.jpg',inc:['Laser removal','Ink colour & depth assessed','Honest session estimate','Aftercare guidance'],rows:[['Sessions','Multiple, planned'],['Expectations','Set before starting']]}
+];
+const deck=document.getElementById('deck');
+deck.innerHTML=T.map((t,i)=>`<article class="card" data-cat="${t.c}" tabindex="0" role="button" aria-pressed="false" aria-label="${t.n} card, tap to flip">
+<div class="card-inner">
+<div class="face front"><span class="ghost">${String(i+1).padStart(2,'0')}</span><span class="pill">${t.c}</span><span class="flip">↻</span>
+<h2 class="card-name">${t.n}</h2><img class="photo" src="${t.img}" alt="${t.n} at Bliss Bandra" loading="${i?'lazy':'eager'}">
+<div class="spec"><div><span>${t.c}</span><b>${t.tag}</b></div><a class="book" target="_blank" rel="noopener" href="${WA}${encodeURIComponent('Hi Bliss, I want to book: '+t.n)}">Book</a></div></div>
+<div class="face back"><span class="no">${String(i+1).padStart(2,'0')} · ${t.c.toUpperCase()}</span><h3>${t.n}</h3><p class="tag">${t.tag}</p>
+<h4>What is included</h4><ul>${t.inc.map(x=>`<li>${x}</li>`).join('')}</ul>
+<h4>Good to know</h4><div class="rows">${t.rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+<a class="book" target="_blank" rel="noopener" href="${WA}${encodeURIComponent('Hi Bliss, I want to book: '+t.n)}">Book on WhatsApp →</a>
+<p class="note">Assessment first · written estimate before treatment</p></div>
+</div></article>`).join('');
+document.querySelectorAll('.card').forEach(card=>{
+ const flip=()=>{const on=card.classList.toggle('flipped');card.setAttribute('aria-pressed',on)};
+ card.addEventListener('click',e=>{if(e.target.closest('a'))return;flip()});
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+});
+const bar=document.getElementById('bar');
+const upd=()=>{const m=deck.scrollWidth-deck.clientWidth;bar.style.width=(m>0?10+90*deck.scrollLeft/m:100)+'%'};
+deck.addEventListener('scroll',upd,{passive:true});upd();
+const step=()=>Math.min(deck.clientWidth*.85,660);
+document.getElementById('prev').onclick=()=>deck.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>deck.scrollBy({left:step(),behavior:'smooth'});
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hide',b.dataset.f!=='All'&&c.dataset.cat!==b.dataset.f);c.classList.remove('flipped')});
+ deck.scrollTo({left:0,behavior:'smooth'});setTimeout(upd,350);
+});
+document.querySelectorAll('.item').forEach(it=>{const a=it.querySelector('.a'),s=it.querySelector('.q span');
+ it.querySelector('.q').onclick=()=>{const open=a.style.maxHeight&&a.style.maxHeight!=='0px';
+ document.querySelectorAll('.a').forEach(x=>x.style.maxHeight='0px');document.querySelectorAll('.q span').forEach(x=>x.textContent='+');
+ if(!open){a.style.maxHeight=a.scrollHeight+'px';s.textContent='−'}}});
+</script></body></html>
